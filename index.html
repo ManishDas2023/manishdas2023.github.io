@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manish Das</title>
+<meta name="description" content="Personal portfolio website of Manish Das, a senior analyst in programmatic advertising. Visitors read illustrated project tiles with results, a career timeline, skills and education, and find contact links. Deep petrol, coral, pink and yellow, with a moving field of dots that sorts into audience segments and reacts to the pointer. Also called a resume site, CV page or online portfolio.">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08262c);--ink:light-dark(#0c2b32,#eef6f5);--soft:light-dark(#48636a,#a9c2c5);--petrol:light-dark(#0b4a56,#04191e);--chip:light-dark(#e3f1f2,#134450)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig{font-family:"Familjen Grotesk",Figtree,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:25px;line-height:1.15}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+:focus-visible{outline:3px solid #ff6a47;outline-offset:3px}
+button,.btn{font:700 16px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:24px;border:0;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;transition:transform .15s,background .15s}
+button:hover,.btn:hover{transform:translateY(-2px)}
+.hotb{background:#ff6a47;color:#1d0903}.hotb:hover{background:#ff8467}
+.line{background:#0b4a5699;color:#fff;box-shadow:inset 0 0 0 2px #7fb0b8}.line:hover{box-shadow:inset 0 0 0 2px #fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:radial-gradient(120% 90% at 78% 45%,#12697a,#0b4a56 48%,#073540);color:#fff;padding:0 max(5vw,16px);overflow:clip}
+#aud{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .in{position:relative;min-height:min(800px,96vh);display:flex;flex-direction:column;pointer-events:none}
+.hero a,.hero button{pointer-events:auto}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-top:14px}
+nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+.who{margin:auto 0;padding:32px 0;width:min(100%,520px)}
+.who h1{font-size:clamp(60px,9.5vw,124px);line-height:.9;letter-spacing:-.02em}
+.who .role{font-size:20px;font-weight:700;color:#ffc9bd;margin:24px 0 14px}
+.who p{font-size:19px;max-width:42ch}
+.cap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:flex-end;padding-bottom:22px;font-size:14px;color:#d3e5e7}
+@media(max-width:800px){.hero .in{min-height:0}.who{margin:0;padding:28px 0 380px}.cap{justify-content:flex-start}}
+</style>
+<header class="hero"><canvas id="aud" role="img" aria-label="Hundreds of dots sorted into four audience segments by K-means clustering"></canvas><div class="in">
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#career">Career</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div class="who">
+<h1>Manish Das</h1>
+<p class="role">Senior Analyst, MiQ Digital, Bengaluru</p>
+<p>I work out who an ad campaign should reach, whether it reached them, and how to stop doing the reporting by hand. About four years in programmatic analytics, across global markets.</p>
+<div class="acts"><a class="btn hotb" href="#work">See my work</a><a class="btn line" href="https://www.linkedin.com/in/manish-das-2023">LinkedIn</a></div>
+</div>
+<div class="cap"><span>K-means sorting a random sample audience, a method I use at work.</span><button class="line" id="again" type="button">New audience</button></div>
+</div></header>
+
+<main>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:40px}
+.t{grid-column:span 3;border-radius:22px;overflow:clip;display:flex;flex-direction:column;color:#0c2b32;transition:transform .25s}
+.t:hover{transform:translateY(-6px)}
+.t svg{display:block;width:100%;height:auto}
+.t .tx{padding:26px clamp(20px,2.6vw,34px) 32px}
+.t p{margin-top:10px}.t .lab{margin:4px 0 16px;font-size:15px;font-weight:500}
+.fig{font-size:clamp(42px,5.4vw,66px);letter-spacing:-.02em}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#ff6a47;color:#1d0903}
+.wide .tx{align-self:center;padding-block:40px}.wide h3{font-size:clamp(28px,3.4vw,40px)}
+.pk{background:#ffd9d0}.ye{background:#ffd764}.te{background:#8fd9df}.pe{background:#0b4a56;color:#fff}.th{box-shadow:0 0 0 1px #2c6470}
+.bars{align-self:stretch;background:#0b4a56;color:#fff;padding:40px clamp(20px,3vw,44px);display:grid;align-content:center;gap:24px}
+.bars b{display:block;margin-bottom:8px;font-size:18px}.bars small{font-size:14px;color:#d3e5e7}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.days i{height:clamp(52px,7vw,84px);border-radius:10px;background:#5fc4cf}
+.days.n i{background:none;box-shadow:inset 0 0 0 2px #3d7580}.days.n i:first-child{background:#ff6a47;box-shadow:none}
+@media(max-width:680px){.t{grid-column:1/-1}.wide{grid-template-columns:minmax(0,1fr)}}
+@keyframes pulse{50%{opacity:.35}}.pu{animation:pulse 3s infinite}
+@keyframes dash{to{stroke-dashoffset:-44}}.da{animation:dash 2.4s linear infinite}
+</style>
+<section class="band" id="work"><div class="in">
+<h2>Selected work</h2>
+<div class="tiles">
+<article class="t wide"><div class="tx"><h3>Campaign reports that build themselves</h3>
+<p>I automated performance reporting across DV360, The Trade Desk and Xandr, with automated PowerPoint output and AI-generated insights. That cut manual effort by about 45% and sped up turnaround by about 35%.</p>
+<p>Now I'm extending it to Meta and Amazon. The pilot is projected to free up about 75% of the analyst time each cycle takes.</p></div>
+<div class="bars"><div><b>Today: 4 days per cycle</b><div class="days"><i></i><i></i><i></i><i></i></div></div><div><b>Pilot: 1 day per cycle</b><div class="days n"><i></i><i></i><i></i><i></i></div></div><small>Meta and Amazon reporting. Pilot figure is a projection.</small></div></article>
+
+<article class="t ye"><svg viewBox="0 0 600 260" aria-hidden="true"><g fill="none" stroke="#0b4a56" stroke-width="3"><circle cx="300" cy="150" r="190" opacity=".25"/><circle cx="300" cy="150" r="135" opacity=".5"/><circle cx="300" cy="150" r="80"/></g><circle cx="300" cy="150" r="34" fill="#ff6a47"/><g id="aim"></g></svg>
+<div class="tx"><div class="fig">AUD 15M+</div><p class="lab">revenue impact supported</p><h3>Pre-campaign audience planner</h3><p>A planning tool that combines behavioural signals with third-party data to show teams who to target before a campaign starts. Used across four global markets.</p></div></article>
+
+<article class="t pe th"><svg viewBox="0 0 600 260" aria-hidden="true"><g id="plays"></g></svg>
+<div class="tx"><div class="fig" style="color:#ff9d85">AUD 2M</div><p class="lab">estimated recoverable media value</p><h3>Wasted YouTube impressions</h3><p>For a major retail client, I traced where impressions were being wasted and tied the loss to specific targeting inefficiencies.</p></div></article>
+
+<article class="t pk"><svg viewBox="0 0 600 260" aria-hidden="true"><g transform="rotate(-9 300 200)"><rect x="150" y="60" width="200" height="260" rx="12" fill="#ff6a47"/></g><g transform="rotate(7 300 200)"><rect x="255" y="50" width="200" height="260" rx="12" fill="#0b4a56"/></g><rect x="200" y="36" width="200" height="260" rx="12" fill="#fff"/><g fill="#0b4a56"><rect x="224" y="62" width="104" height="14" rx="7"/><rect x="224" y="92" width="152" height="7" rx="3" opacity=".3"/><rect x="224" y="108" width="130" height="7" rx="3" opacity=".3"/></g><g fill="#5fc4cf"><rect x="224" y="200" width="30" height="60"/><rect x="264" y="176" width="30" height="84"/><rect x="304" y="156" width="30" height="104"/></g><rect x="344" y="134" width="30" height="126" fill="#ff6a47"/></svg>
+<div class="tx"><div class="fig">AUD 2.3M+</div><p class="lab">in new client bookings, contributed to</p><h3>RFP responses and strategy</h3><p>I led data-backed responses to client briefs and shaped the campaign strategy behind them.</p></div></article>
+
+<article class="t te"><svg viewBox="0 0 600 260" aria-hidden="true"><rect x="380" y="50" width="250" height="180" rx="14" fill="#fff"/><path d="M380 82V64a14 14 0 0 1 14-14h236v32z" fill="#0b4a56"/><g fill="#8fd9df"><circle cx="402" cy="66" r="5"/><circle cx="420" cy="66" r="5"/></g><rect x="404" y="104" width="150" height="16" rx="8" fill="#0b4a56"/><rect x="404" y="134" width="180" height="70" rx="8" fill="#ffd9d0"/><g fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 21"><path class="da" d="M150 84C230 30 290 130 366 112" stroke="#d63f1a"/><path class="da" d="M150 192C230 240 290 140 366 172" stroke="#0b4a56"/></g><circle cx="60" cy="84" r="0"/><rect x="36" y="58" width="102" height="52" rx="26" fill="#ff6a47"/><rect x="36" y="166" width="102" height="52" rx="26" fill="#0b4a56"/><g font-family="Figtree,sans-serif" font-weight="700" font-size="18" text-anchor="middle"><text x="87" y="90" fill="#1d0903">Saw ad</text><text x="87" y="198" fill="#fff">Organic</text></g></svg>
+<div class="tx"><div class="fig">6–8 hours</div><p class="lab">saved per analyst, per cycle</p><h3>Site analytics automation</h3><p>Compares people who saw an ad with those who arrived organically: their journeys, time spent, bounce rate and frequency.</p></div></article>
+
+<article class="t pe th"><svg viewBox="0 0 600 230" aria-hidden="true"><g id="seg"></g></svg>
+<div class="tx"><h3>Lookalike and behavioural segments</h3><p>Built with K-means clustering and Lifesight data, then activated for major agency clients, improving conversion rates and retargeting efficiency.</p></div></article>
+
+<article class="t ye"><svg viewBox="0 0 600 230" aria-hidden="true"><circle cx="235" cy="125" r="92" fill="#0b4a56"/><circle cx="365" cy="125" r="92" fill="#ff6a47"/><path d="M300 60a92 92 0 0 1 0 130a92 92 0 0 1 0-130z" fill="#fff"/><g font-family="Figtree,sans-serif" font-weight="700" font-size="20" text-anchor="middle"><text x="206" y="132" fill="#fff">TV</text><text x="396" y="132" fill="#1d0903">YouTube</text></g></svg>
+<div class="tx"><h3>Incremental reach across TV and YouTube</h3><p>Used Samba TV and YouTube data to measure how many new people each channel added, reduce overlap and guide the media mix.</p></div></article>
+</div>
+<p style="margin-top:18px;font-size:14px;color:var(--soft)">Pictures are illustrations, not client data.</p>
+</div></section>
+
+<style>
+#career{background:var(--petrol);color:#fff}
+.tl{position:relative;display:grid;gap:52px;padding-left:52px}
+.tl::before{content:"";position:absolute;left:12px;top:10px;bottom:0;width:4px;border-radius:2px;background:linear-gradient(#ff6a47,#5fc4cf 60%,#5fc4cf00)}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px}
+.job::before{content:"";position:absolute;left:-52px;top:2px;width:28px;height:28px;border-radius:50%;background:#5fc4cf;border:6px solid var(--petrol)}
+.job:first-child::before{background:#ff6a47;box-shadow:0 0 0 4px #ff6a4766}
+.job h3{font-size:30px}.when{color:#ffc9bd;font-weight:700;margin-top:8px}.where{color:#c4dadd;font-size:15px}
+.job ul{margin:0;padding-left:20px;max-width:66ch}.job li+li{margin-top:8px}.job li::marker{color:#ff9d85}
+@media(max-width:680px){.job{grid-template-columns:minmax(0,1fr)}.tl{padding-left:42px}.job::before{left:-42px}}
+</style>
+<section class="band" id="career" aria-label="Career"><div class="in tl">
+<div class="job"><div><h3>Senior Analyst</h3><p class="when">Jul 2026 to present</p><p class="where">Bengaluru, hybrid</p></div><ul><li>Led RFP responses and campaign strategy.</li><li>Analysed wasted YouTube impressions for a major retail client.</li><li>Extending reporting automation to new platforms.</li></ul></div>
+<div class="job"><div><h3>Analyst</h3><p class="when">Jul 2023 to Jul 2026</p><p class="where">Bengaluru, hybrid</p></div><ul><li>Built the audience planner, the reporting pipelines and the site analytics automation.</li><li>Used Samba TV, Experian, GWI, SimilarWeb and Pathmatics for segmentation, competitive intelligence and campaign diagnostics.</li><li>Worked with trading, marketing and client services to turn analysis into recommendations, supporting client onboarding, retention and repeat bookings.</li></ul></div>
+<div class="job"><div><h3>Business Analyst Intern</h3><p class="when">Jul 2022 to Jul 2023</p><p class="where">Remote</p></div><ul><li>Automated repetitive reporting, saving more than 10 hours a month.</li><li>Built daily pacing and KPI trackers so teams could adjust campaigns early.</li><li>Supported senior analysts on campaign reporting, contributing to stronger ad-spend retention across key accounts.</li></ul></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-top:40px}
+.sk ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.sk li{background:var(--chip);border-radius:20px;padding:7px 16px;font-weight:500}
+.sk .k li{background:#ff6a47;color:#1d0903}.sk .y li{background:#ffd764;color:#0c2b32}.sk .p li{background:#ffd9d0;color:#0c2b32}
+@media(max-width:680px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="in"><h2>Skills</h2>
+<div class="sk">
+<div class="k"><h3>Programming and tools</h3><ul><li>SQL</li><li>Python</li><li>PySpark</li><li>Databricks</li><li>BigQuery</li><li>Ads Data Hub</li><li>Tableau</li><li>Excel</li><li>PowerPoint</li><li>JIRA</li></ul></div>
+<div class="y"><h3>Analytics</h3><ul><li>Audience segmentation</li><li>K-means clustering</li><li>Incremental reach analysis</li><li>Campaign optimisation</li><li>KPI tracking</li><li>Pipeline automation</li><li>Data visualisation</li></ul></div>
+<div><h3>AdTech platforms and data</h3><ul><li>DV360</li><li>The Trade Desk</li><li>Xandr</li><li>Yahoo DSP</li><li>Vistar</li><li>Meta</li><li>Amazon</li><li>Samba TV</li><li>Experian</li><li>GWI</li><li>SimilarWeb</li><li>Pathmatics</li><li>Lifesight</li></ul></div>
+<div class="p"><h3>Working with people</h3><ul><li>Stakeholder communication</li><li>Business storytelling</li><li>Cross-functional collaboration</li><li>Problem solving</li></ul></div>
+</div></div></section>
+
+<style>
+#education{background:#ffd764;color:#0c2b32}
+#education .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px;align-items:start}
+#education h3{font-size:clamp(26px,3.4vw,38px)}#education p{margin-top:10px;font-size:19px}
+@media(max-width:680px){#education .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="education"><div class="in"><h2>Education</h2>
+<div><h3>B.Tech, Computer Science and Engineering</h3><p>Lovely Professional University, Jalandhar, 2019 to 2023</p></div>
+</div></section>
+</main>
+
+<style>
+footer{background:radial-gradient(90% 140% at 85% 100%,#12697a,#0b4a56 55%,#073540);color:#fff}
+.mail{display:block;font:700 clamp(22px,5.6vw,68px)/1.15 "Familjen Grotesk",Figtree,sans-serif;letter-spacing:-.01em;margin:22px 0 0;overflow-wrap:anywhere;text-decoration-thickness:3px;text-decoration-color:#ff6a47}
+</style>
+<footer class="band" id="contact"><div class="in"><h2>Get in touch</h2>
+<a class="mail" href="mailto:manishdas317@gmail.com">manishdas317@gmail.com</a>
+<div class="acts"><button class="hotb" id="copy" type="button" aria-live="polite">Copy email</button><a class="btn line" href="https://www.linkedin.com/in/manish-das-2023">linkedin.com/in/manish-das-2023</a></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const g=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// project illustrations
+$('aim').innerHTML=[[168,58],[455,70],[140,196],[470,205]].map(p=>`<path d="M${p[0]} ${p[1]}L300 150" stroke="#0b4a56" stroke-width="3" stroke-dasharray="4 7" class="da"/><circle cx="${p[0]}" cy="${p[1]}" r="20" fill="#0b4a56"/><circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#ffd764"/>`).join('');
+const waste=[2,5,9,12,14,19,21];
+$('plays').innerHTML=Array.from({length:24},(_,i)=>{const X=34+(i%6)*91,Y=30+(i/6|0)*56,w=waste.includes(i);return `<g${w?' class="pu"':''}><rect x="${X}" y="${Y}" width="78" height="44" rx="8" fill="${w?'#ff6a47':'#2a7f8d'}"/><path d="M${X+32} ${Y+12}l17 10-17 10z" fill="${w?'#1d0903':'#fff'}"/></g>`}).join('');
+$('seg').innerHTML=[[130,120,'#ff6a47',26],[300,110,'#ffd764',34],[470,125,'#5fc4cf',28]].map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="82" fill="${s[2]}" opacity=".16"/>`+Array.from({length:s[3]},(_,i)=>{const a=i*2.4,r=13*Math.sqrt(i);return `<circle cx="${s[0]+Math.cos(a)*r}" cy="${s[1]+Math.sin(a)*r}" r="${4+i%3}" fill="${s[2]}"/>`}).join('')).join('');
+// live audience
+const cv=$('aud'),x=cv.getContext('2d'),K=4,cols=['#ff6a47','#ffd764','#6fd3de','#ffffff'];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let pts=[],cen=[],W=0,H=0,box,m={x:-999,y:-999},last=0,done=false,seen=true,raf=0;
+function size(){W=cv.clientWidth;H=cv.clientHeight;const r=Math.min(devicePixelRatio||1,2);cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);
+  box=W>768?{x:W*.44,y:50,w:W*.56-16,h:H-130}:{x:10,y:H-475,w:W-20,h:355}}
+function seed(){
+  const base=[[.24,.25],[.74,.24],[.3,.76],[.77,.73]].map(p=>[p[0]+g()*.08,p[1]+g()*.08,.17+Math.random()*.07]);
+  pts=[];base.forEach(b=>{const n=80+Math.random()*90|0;for(let i=0;i<n;i++)pts.push({x:clamp(b[0]+g()*b[2]*1.5,.01,.99),y:clamp(b[1]+g()*b[2]*1.5,.01,.99),r:2+Math.random()**2*6,a:Math.random()*6.3,s:.4+Math.random()*.7,c:0,dx:0,dy:0})});
+  cen=Array.from({length:K},()=>({x:.4+Math.random()*.2,y:.4+Math.random()*.2,n:0}));cen.forEach(c=>{c.vx=c.x;c.vy=c.y});done=false}
+function step(){let moved=0;cen.forEach(c=>{c.n=c.sx=c.sy=0});
+  for(const p of pts){let b=0,d=9;cen.forEach((c,i)=>{const e=(p.x-c.x)**2+(p.y-c.y)**2;if(e<d){d=e;b=i}});if(p.c!==b)moved++;p.c=b;const c=cen[b];c.n++;c.sx+=p.x;c.sy+=p.y}
+  cen.forEach(c=>{if(c.n){c.x=c.sx/c.n;c.y=c.sy/c.n}});return moved}
+function draw(t){
+  x.clearRect(0,0,W,H);
+  cen.forEach(c=>{const k=still?1:.08;c.vx+=(c.x-c.vx)*k;c.vy+=(c.y-c.vy)*k;c.px=box.x+c.vx*box.w;c.py=box.y+c.vy*box.h});
+  for(const p of pts){let X=box.x+p.x*box.w+Math.sin(t/1400*p.s+p.a)*5,Y=box.y+p.y*box.h+Math.cos(t/1700*p.s+p.a)*5;
+    const ex=X-m.x,ey=Y-m.y,d=Math.hypot(ex,ey)||1,f=d<110?(110-d)*.5:0;p.dx+=(ex/d*f-p.dx)*.12;p.dy+=(ey/d*f-p.dy)*.12;p.X=X+p.dx;p.Y=Y+p.dy}
+  x.lineWidth=1;x.globalAlpha=.16;
+  cols.forEach((c,i)=>{x.strokeStyle=c;x.beginPath();for(const p of pts)if(p.c===i){x.moveTo(p.X,p.Y);x.lineTo(cen[i].px,cen[i].py)}x.stroke()});
+  x.globalAlpha=.95;
+  cols.forEach((c,i)=>{x.fillStyle=c;x.beginPath();for(const p of pts)if(p.c===i){x.moveTo(p.X+p.r,p.Y);x.arc(p.X,p.Y,p.r,0,6.3)}x.fill()});
+  x.globalAlpha=1;x.font='700 17px Figtree,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
+  cen.forEach((c,i)=>{if(!c.n)return;x.fillStyle='#04191e';x.beginPath();x.arc(c.px,c.py,29,0,6.3);x.fill();x.strokeStyle=cols[i];x.lineWidth=3;x.stroke();x.fillStyle='#fff';x.fillText(Math.round(c.n/pts.length*100)+'%',c.px,c.py+1)});
+}
+function loop(t){raf=0;if(!done&&t-last>520){last=t;if(!step())done=true}draw(t);if(seen)raf=requestAnimationFrame(loop)}
+function run(){seed();step();if(still){for(let i=0;i<40&&step();i++);cen.forEach(c=>{c.vx=c.x;c.vy=c.y});draw(0)}else if(!raf)raf=requestAnimationFrame(loop)}
+size();run();
+const ro=new ResizeObserver(()=>{size();if(still)draw(0)});ro.observe(cv);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!still&&!raf)raf=requestAnimationFrame(loop)});io.observe(cv);
+const hero=cv.parentElement;
+if(!still){hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();m={x:e.clientX-b.left,y:e.clientY-b.top}});hero.addEventListener('pointerleave',()=>{m={x:-999,y:-999}})}
+$('again').addEventListener('click',run);
+const cb=$('copy');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('manishdas317@gmail.com');cb.textContent='Copied'}catch(e){cb.textContent='Select the address above to copy'}setTimeout(()=>{cb.textContent='Copy email'},2500)});
+}
+</script>
+</body>
+</html>
